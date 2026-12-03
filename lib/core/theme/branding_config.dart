@@ -555,7 +555,7 @@ const crinestaBranding = BrandingConfig(
   // ── Home ────────────────────────────────────────────────────────
   // true → show the Discover tab (icon row under the banner + the pinned
   // bar); false → hide it. See the field doc on BrandingConfig.
-  showDiscoverTab: false,
+  showDiscoverTab: true,
 
   // ── Payment ─────────────────────────────────────────────────────
   // true → course checkout goes to the org's WhatsApp instead of
