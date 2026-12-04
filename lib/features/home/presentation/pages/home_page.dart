@@ -10,7 +10,7 @@ import 'package:competition_career_academy/core/theme/app_theme.dart';
 import 'package:competition_career_academy/core/theme/branding_config.dart';
 import 'package:competition_career_academy/core/theme/responsive_helper.dart';
 import 'package:competition_career_academy/core/utils/utils.dart';
-import 'package:competition_career_academy/core/widgets/custom_action_button.dart';
+import 'package:competition_career_academy/core/widgets/app_error_view.dart';
 import 'package:competition_career_academy/core/widgets/shine_sweep.dart';
 import 'package:competition_career_academy/core/widgets/profile_image_viewer.dart';
 import 'package:competition_career_academy/features/courses/data/models/course_model.dart';
@@ -945,30 +945,9 @@ class _HomePageState extends State<HomePage>
   }
 
   Widget _buildErrorView(String message) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.error_outline, size: 64, color: AppColors.error),
-          SizedBox(height: Screen.getPadding(vertical: AppSizes.paddingL).top),
-          const Text('Something went wrong'),
-          SizedBox(height: Screen.getPadding(vertical: AppSizes.paddingS).top),
-          Text(message),
-          SizedBox(height: Screen.getPadding(vertical: AppSizes.paddingL).top),
-          CustomActionButton(
-            onTap: (startLoading, stopLoading, isSuccess) {
-              startLoading();
-              Future.delayed(const Duration(seconds: 2), () {
-                stopLoading();
-                if (!mounted) return;
-                context.read<HomeCubit>().loadHomeData();
-              });
-            },
-            isFormFilled: true,
-            name: 'Retry',
-          ),
-        ],
-      ),
+    return AppErrorView(
+      message: message,
+      onRetry: () => context.read<HomeCubit>().loadHomeData(),
     );
   }
 }
