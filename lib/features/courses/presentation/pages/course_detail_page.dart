@@ -37,6 +37,7 @@ import 'package:shimmer/shimmer.dart';
 
 import '../widgets/view_demo_buy_now_row_widget.dart';
 import 'package:competition_career_academy/features/courses/presentation/widgets/course_cover.dart';
+import 'package:competition_career_academy/features/downloads/data/services/offline_library.dart';
 import 'package:competition_career_academy/core/widgets/whole_image.dart';
 
 /// Course Detail Screen — loads full course data from `/api/v1/course/{courseId}`.
@@ -354,6 +355,7 @@ class _CourseDetailViewState extends State<_CourseDetailView>
               // My Courses → Recent: only the learner's own courses.
               if (course.coursePurchasedId > 0 && !course.isFreeContent) {
                 sl<RecentCoursesStore>().recordOpened(course.courseId);
+                sl<OfflineLibrary>().noteCourse(course.courseId, course.courseTitle);
               }
             },
             orElse: () {},
