@@ -6,6 +6,7 @@ import 'package:competition_career_academy/core/theme/app_typography.dart';
 import 'package:competition_career_academy/core/widgets/custom_snackbar.dart';
 import 'package:competition_career_academy/features/exam/data/models/exam_models.dart';
 import 'package:competition_career_academy/features/exam/presentation/widgets/exam_atoms.dart';
+import 'package:competition_career_academy/features/exam/presentation/widgets/exam_resources_section.dart';
 import 'package:competition_career_academy/features/exam/presentation/widgets/exam_html_text.dart';
 import 'package:competition_career_academy/features/exam/presentation/widgets/exam_question_input.dart';
 import 'package:competition_career_academy/features/exam/presentation/widgets/exam_question_palette.dart';
@@ -700,6 +701,10 @@ class ExamPracticeSummaryView extends StatelessWidget {
                 ),
               ),
             ],
+            const ExamResourcesSection(
+              showLocked: false,
+              padding: EdgeInsets.only(top: AppSizes.paddingL),
+            ),
             const SizedBox(height: AppSizes.paddingXL),
             SizedBox(
               width: double.infinity,

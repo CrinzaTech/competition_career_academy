@@ -6,6 +6,7 @@ import 'package:competition_career_academy/core/theme/app_typography.dart';
 import 'package:competition_career_academy/core/widgets/custom_action_button.dart';
 import 'package:competition_career_academy/features/exam/data/models/exam_models.dart';
 import 'package:competition_career_academy/features/exam/presentation/widgets/exam_atoms.dart';
+import 'package:competition_career_academy/features/exam/presentation/widgets/exam_resources_section.dart';
 import 'package:competition_career_academy/features/exam/presentation/widgets/exam_html_text.dart';
 
 /// Intro / gate screen. Shows exam meta, instructions, an optional
@@ -60,6 +61,12 @@ class ExamIntroView extends StatelessWidget {
             const SizedBox(height: AppSizes.paddingM),
             _lastScoreBanner(),
           ],
+          // Only once unlocked; a practice drill shows its links at the end.
+          if (!gate.isPractice)
+            const ExamResourcesSection(
+              showLocked: false,
+              padding: EdgeInsets.only(top: AppSizes.paddingM),
+            ),
           if (gate.hasInstructions &&
               (gate.instructions ?? '').trim().isNotEmpty) ...[
             const SizedBox(height: AppSizes.paddingM),
